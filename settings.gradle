@@ -1,0 +1,4 @@
+rootProject.name = 'microservices-course'
+
+include 'resource-service'
+include 'song-service'

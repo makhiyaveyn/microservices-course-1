@@ -1,0 +1,12 @@
+.gradle/
+build/
+out/
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.iml
+
+# Local HTTP request files
+http/
