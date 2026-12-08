@@ -5,7 +5,7 @@ spring:
   application:
     name: resource-service
   datasource:
-    url: jdbc:postgresql://localhost:5432/resource-db
+    url: jdbc:postgresql://localhost:5434/resource-db
     username: postgres
     password: postgres
   jpa:

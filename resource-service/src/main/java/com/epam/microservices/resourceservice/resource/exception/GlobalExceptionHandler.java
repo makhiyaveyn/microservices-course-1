@@ -10,6 +10,8 @@ import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.client.ResourceAccessException;
+import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 @RestControllerAdvice
@@ -30,6 +32,19 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ResourceBadRequestException.class)
     public ResponseEntity<ApiError> handleBadRequest(ResourceBadRequestException ex) {
         return build(HttpStatus.BAD_REQUEST, ex.getMessage());
+    }
+
+    @ExceptionHandler(RestClientResponseException.class)
+    public ResponseEntity<ApiError> handleClientBadResponse(RestClientResponseException ex) {
+        if (ex.getStatusCode().value() == HttpStatus.BAD_REQUEST.value()) {
+            return build(HttpStatus.BAD_REQUEST, ex.getMessage());
+        }
+        return build(HttpStatus.BAD_GATEWAY, ex.getMessage());        
+    }
+
+    @ExceptionHandler(ResourceAccessException.class)
+    public ResponseEntity<ApiError> handleClientResourceNoAccess(ResourceAccessException ex) {
+        return build(HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());        
     }
 
     // GET /resources/ABC, /1.1, ... cannot be converted to the path variable type
