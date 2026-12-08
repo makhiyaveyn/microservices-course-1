@@ -37,14 +37,14 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(RestClientResponseException.class)
     public ResponseEntity<ApiError> handleClientBadResponse(RestClientResponseException ex) {
         if (ex.getStatusCode().value() == HttpStatus.BAD_REQUEST.value()) {
-            return build(HttpStatus.BAD_REQUEST, ex.getMessage());
+            return build(HttpStatus.BAD_REQUEST, "Song metadata could not be saved");
         }
-        return build(HttpStatus.BAD_GATEWAY, ex.getMessage());        
+        return build(HttpStatus.INTERNAL_SERVER_ERROR, "Song service is unavailable");        
     }
 
     @ExceptionHandler(ResourceAccessException.class)
     public ResponseEntity<ApiError> handleClientResourceNoAccess(ResourceAccessException ex) {
-        return build(HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());        
+        return build(HttpStatus.INTERNAL_SERVER_ERROR, "Song service is unavailable");        
     }
 
     // GET /resources/ABC, /1.1, ... cannot be converted to the path variable type

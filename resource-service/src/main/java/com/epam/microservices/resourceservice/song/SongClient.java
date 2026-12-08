@@ -21,7 +21,7 @@ public class SongClient {
             .contentType(MediaType.APPLICATION_JSON)
             .body(song)
             .retrieve()
-            .toBodilessEntity();;
+            .toBodilessEntity();
     }
 
     public void delete(List<Long> ids) {
@@ -33,6 +33,7 @@ public class SongClient {
         client.delete()
             .uri(u -> 
                 u.path("/songs").queryParam("id", csv).build())
-            .retrieve().toBodilessEntity();
+            .retrieve()
+            .toBodilessEntity();
     }
 }
