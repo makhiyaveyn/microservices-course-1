@@ -64,12 +64,11 @@ public class ResourceService {
             throw new ResourceBadRequestException("Invalid metadata: duration " + durationString + "should be a number");
         }
         String mmss = String.format("%02d:%02d", durationSecs / 60, durationSecs % 60);
-        String year = date.substring(0, 4);
 
         Resource resource = repository.save(new Resource(data));
         long id = resource.getId();
         
-        SongDto songDto = new SongDto(id, name, artist, album, mmss, year);
+        SongDto songDto = new SongDto(id, name, artist, album, mmss, date);
 
         songClient.create(songDto);
 
@@ -91,14 +90,13 @@ public class ResourceService {
     @Transactional 
     public List<Long> delete(String rawIds) {
         List<Long> ids = parseIds(rawIds);
-
-        songClient.delete(ids);
         
         List<Long> existing = repository.findExistingIds(ids);
         if (existing.isEmpty()) {
             return existing;
         }
         repository.deleteAllByIdInBatch(existing);
+        songClient.delete(existing);
         return existing;
     }
 

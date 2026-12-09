@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: postgres  # Default, can be omitted if unchanged
       POSTGRES_PASSWORD: postgres
     ports:
-      - "5432:5432"  # Maps container port 5432 to host port 5432
+      - "5434:5432"  # Maps container port 5432 to host port 5434 (5432 is blocked by the WSL relay)
 
   song-db:
     image: postgres:17-alpine
@@ -20,7 +20,7 @@ services:
 # Related settings for application.properties:
 # 
 # For resource-service:
-# spring.datasource.url=jdbc:postgresql://localhost:5432/resource-db
+# spring.datasource.url=jdbc:postgresql://localhost:5434/resource-db
 # spring.datasource.username=postgres
 # spring.datasource.password=postgres
 #
