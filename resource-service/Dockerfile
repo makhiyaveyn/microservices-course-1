@@ -17,5 +17,5 @@ WORKDIR /app
 
 COPY --from=resource-builder /app/build/libs/*.jar resource-service.jar
 
-EXPOSE 8081 
+EXPOSE 8081
 CMD ["java", "-jar", "resource-service.jar"]

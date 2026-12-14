@@ -17,5 +17,5 @@ WORKDIR /app
 
 COPY --from=song-builder /app/build/libs/*.jar song-service.jar
 
-EXPOSE 8081 
+EXPOSE 8082
 CMD ["java", "-jar", "song-service.jar"]

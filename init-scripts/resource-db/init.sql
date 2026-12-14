@@ -1,0 +1,4 @@
+create table resource(
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    data BYTEA NOT NULL
+);

@@ -5,13 +5,13 @@ spring:
   application:
     name: resource-service
   datasource:
-    url: jdbc:postgresql://localhost:5434/resource-db
+    url: "jdbc:postgresql://localhost:5434/resource-db"
     username: postgres
     password: postgres
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: none
 
 song-service:
-  url: http://localhost:8082
+  url: ${SONG_SERVICE_URL:http://localhost:8082}
 
