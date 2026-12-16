@@ -23,3 +23,7 @@ dependencies {
     implementation 'org.apache.tika:tika-parsers-standard-package:2.9.2'
     runtimeOnly 'org.postgresql:postgresql'
 }
+
+tasks.named('jar') { 
+    enabled = false 
+}
