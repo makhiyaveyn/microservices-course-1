@@ -2,3 +2,4 @@ rootProject.name = 'microservices-course'
 
 include 'resource-service'
 include 'song-service'
+include 'service-registry'

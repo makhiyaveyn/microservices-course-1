@@ -1,14 +1,21 @@
 package com.epam.microservices.resourceservice.song;
 
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestClient;
 
-@Configuration 
+@Configuration
 public class RestClientConfig {
+
     @Bean
-    RestClient songRestClient(@Value("${song-service.url}") String baseUrl) {
-        return RestClient.builder().baseUrl(baseUrl).build();
+    @LoadBalanced
+    RestClient.Builder loadBalancedRestClientBuilder() {
+        return RestClient.builder();
+    }
+
+    @Bean
+    RestClient songRestClient(@LoadBalanced RestClient.Builder builder) {
+        return builder.baseUrl("http://song-service").build();
     }
 }
