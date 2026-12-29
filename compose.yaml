@@ -9,6 +9,11 @@ services:
       - "5434:5432"  # Maps container port 5432 to host port 5434 (5432 is blocked by the WSL relay)
     volumes:
       - ./init-scripts/resource-db:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U ${POSTGRES_USER} -d ${POSTGRES_DB_RESOURCE}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   song-db:
     image: postgres:17-alpine
@@ -20,6 +25,11 @@ services:
       - "5433:5432"  # Maps container port 5432 to host port 5433 (to avoid conflict)
     volumes:
       - ./init-scripts/song-db:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U ${POSTGRES_USER} -d ${POSTGRES_DB_SONG}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   service-registry:
     build:
@@ -36,15 +46,17 @@ services:
       SPRING_DATASOURCE_URL: ${SONG_DB_URL}
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://service-registry:8761/eureka
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: ${EUREKA_URL}
       EUREKA_INSTANCE_PREFER_IPADDRESS: "true"
     deploy:
       replicas: 2
     ports:
       - "8082"
     depends_on:
-      - service-registry
-      - song-db
+      service-registry:
+        condition: service_started
+      song-db:
+        condition: service_healthy
 
   resource-service:
     build:
@@ -55,11 +67,14 @@ services:
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
       SONG_SERVICE_URL: ${SONG_SERVICE_URL}
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://service-registry:8761/eureka
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: ${EUREKA_URL}
       EUREKA_INSTANCE_PREFER_IPADDRESS: "true"
     ports:
       - "8081:8081"
     depends_on:
-      - service-registry
-      - resource-db
-      - song-service
+      service-registry:
+        condition: service_started
+      resource-db:
+        condition: service_healthy
+      song-service:
+        condition: service_started

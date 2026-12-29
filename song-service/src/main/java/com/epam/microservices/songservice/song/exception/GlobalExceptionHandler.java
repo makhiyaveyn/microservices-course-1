@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.ErrorResponse;
@@ -63,7 +64,11 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
     public ResponseEntity<ApiError> handleUnsupportedMediatype(HttpMediaTypeNotSupportedException ex) {
-        return build(HttpStatus.BAD_REQUEST, "Request body must be a valid JSON");
+        MediaType contentType = ex.getContentType();
+        // Report only type/subtype, without parameters such as charset
+        String mediaType = contentType == null ? "unknown" : contentType.getType() + "/" + contentType.getSubtype();
+        return build(HttpStatus.BAD_REQUEST,
+                "Invalid content type: " + mediaType + ". Only application/json is allowed");
     }
 
     @ExceptionHandler(Exception.class)
